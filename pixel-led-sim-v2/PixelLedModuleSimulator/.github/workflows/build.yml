@@ -1,23 +1,23 @@
-mkdir .github\workflows && (
-echo name: Build Windows EXE
-echo on:
-echo   workflow_dispatch:
-echo   push:
-echo     branches: [ "main" ]
-echo jobs:
-echo   build:
-echo     runs-on: windows-latest
-echo     steps:
-echo       - uses: actions/checkout@v4
-echo       - uses: actions/setup-python@v5
-echo         with:
-echo           python-version: "3.11"
-echo       - name: Run build script
-echo         run: call build_exe.bat
-echo         shell: cmd
-echo       - name: Upload built EXE
-echo         uses: actions/upload-artifact@v4
-echo         with:
-echo           name: PixelLedModuleSimulator
-echo           path: dist/PixelLedModuleSimulator.exe
-) > .github\workflows\build.yml
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run build script
+        run: call build_exe.bat
+        shell: cmd
+      - name: Upload built EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelLedModuleSimulator
+          path: dist/PixelLedModuleSimulator.exe
